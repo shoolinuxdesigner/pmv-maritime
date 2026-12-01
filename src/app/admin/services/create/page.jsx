@@ -766,10 +766,10 @@ export default function CreateServicePage() {
                   </div>
                   <input
                     type="text"
-                    // value={step.title}
+                    value={step.title}
                     onChange={(e) => handleDeliveryStepChange(idx, "title", e.target.value)}
                     placeholder="e.g. Discover"
-                    maxLength={25}
+                    maxLength={30}
                     required
                     className="w-full bg-white border border-gray-200 focus:border-secondary outline-none px-3 py-2 text-xs font-bold text-gray-900 placeholder-gray-400"
                   />
@@ -781,7 +781,7 @@ export default function CreateServicePage() {
                     Description <span className="text-primary">*</span>
                   </label>
                   <textarea
-                    // value={step.description}
+                    value={step.description}
                     onChange={(e) => handleDeliveryStepChange(idx, "description", e.target.value)}
                     placeholder="Brief description of this stage..."
                     rows={2}
@@ -863,7 +863,7 @@ export default function CreateServicePage() {
                   </div>
                   <input
                     type="text"
-                    // value={std.title}
+                    value={std.title}
                     onChange={(e) => handleServiceStandardChange(idx, "title", e.target.value)}
                     placeholder="e.g. Quality"
                     maxLength={30}
@@ -878,7 +878,7 @@ export default function CreateServicePage() {
                     Description <span className="text-primary">*</span>
                   </label>
                   <textarea
-                    // value={std.description}
+                    value={std.description}
                     onChange={(e) => handleServiceStandardChange(idx, "description", e.target.value)}
                     placeholder="Commitment description..."
                     rows={2}

@@ -53,6 +53,7 @@ import { MdOutlineAnchor } from "react-icons/md";
 import ContactUs from "@/components/Contact Us/page";
 import toast from "react-hot-toast";
 import { getDirectDownloadUrl } from "@/lib/utils";
+import { MdKeyboardArrowDown, MdKeyboardArrowUp } from "react-icons/md";
 
 // ─── ICON HELPER ─────────────────────────────────────────────────────────────
 const renderStepIcon = (icon, className = "h-5 w-5") => {
@@ -71,6 +72,7 @@ export default function ServiceDetailPage() {
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [activeStepIdx, setActiveStepIdx] = useState(0);
+  const [isDeliverablesExpanded, setIsDeliverablesExpanded] = useState(false);
 
   // Dynamic delivery steps & standards with fallbacks
   const deliverySteps =
@@ -100,6 +102,7 @@ export default function ServiceDetailPage() {
   useEffect(() => {
     async function fetchService() {
       setLoading(true);
+      setIsDeliverablesExpanded(false);
       try {
         const res = await fetch(`/api/services?slug=${slug}`, { cache: "no-store" });
         if (!res.ok) { setNotFound(true); return; }
@@ -445,7 +448,7 @@ export default function ServiceDetailPage() {
 
       {/* ── Long Desc + Deliverables + Promise ──────────────────────────────── */}
       <section className="container max-w-7xl mx-auto">
-        <div className="flex flex-col lg:flex-row items-stretch border border-t-0 border-gray-200 bg-white overflow-hidden">
+        <div className="group flex flex-col lg:flex-row items-stretch border border-t-0 border-gray-200 bg-white overflow-hidden">
           <div className="flex flex-1 min-w-0 flex-col">
             {/* Icon + Long Description */}
             <div className="flex flex-col sm:flex-row gap-4 md:gap-6 p-5 md:p-6">
@@ -466,17 +469,42 @@ export default function ServiceDetailPage() {
                   </h2>
                 </div>
 
-                <div className="flex flex-row flex-wrap gap-y-3.5 gap-x-8 px-4 md:px-8 py-5">
-                  {deliverables.map((item) => (
-                    <div key={item} className="flex items-center gap-3 w-full md:w-[calc(50%-1rem)]">
-                      <span className="shrink-0 w-5 h-5 rounded-full bg-primary flex items-center justify-center">
-                        <TbCheck className="h-3 w-3 text-white stroke-[2]" />
-                      </span>
-                      <p className="min-w-0 text-sm md:text-[15px] leading-snug font-medium text-gray-700">
-                        {item}
-                      </p>
-                    </div>
-                  ))}
+                <div className="flex flex-row flex-wrap gap-y-3.5 gap-x-8 px-4 md:px-8 py-5 relative">
+                  {deliverables.map((item, idx) => {
+                    const isHiddenOnDesktop = !isDeliverablesExpanded && idx >= 8;
+                    return (
+                      <div
+                        key={`${item}-${idx}`}
+                        className={`items-center gap-3 w-full md:w-[calc(50%-1rem)] ${isHiddenOnDesktop ? "flex md:hidden" : "flex"
+                          }`}
+                      >
+                        <span className="shrink-0 w-5 h-5 rounded-full bg-primary flex items-center justify-center">
+                          <TbCheck className="h-3 w-3 text-white stroke-[2]" />
+                        </span>
+                        <p className="min-w-0 text-sm md:text-[15px] leading-snug font-medium text-gray-700">
+                          {item}
+                        </p>
+                      </div>
+                    );
+                  })}
+                  {deliverables.length > 8 && (
+                    <button
+                      type="button"
+                      onClick={() => setIsDeliverablesExpanded((prev) => !prev)}
+                      className="group-hover:bg-primary bg-white group-hover:text-white hover:bg-primary gap-1 hover:text-white cursor-pointer text-secondary-dark absolute right-0 bottom-0 hidden md:flex justify-center items-center font-bold text-sm px-2.5 py-0.5 border-t border-l border-gray-200 transition-colors z-10 select-none"
+                      title={isDeliverablesExpanded ? "Show fewer deliverables" : "Show all deliverables"}
+                    >
+                      {isDeliverablesExpanded ? (
+                        <>
+                          Less <MdKeyboardArrowUp size={18} />
+                        </>
+                      ) : (
+                        <>
+                          More <MdKeyboardArrowDown size={18} />
+                        </>
+                      )}
+                    </button>
+                  )}
                 </div>
               </>
             )}
@@ -566,7 +594,7 @@ export default function ServiceDetailPage() {
               return (
                 <article
                   key={standard.title || idx}
-                  className="flex min-h-[140px] items-start gap-4 border-r border-b border-gray-200 bg-white p-5 md:p-6"
+                  className="flex items-start gap-4 border-r border-b border-gray-200 bg-white p-5 md:p-6"
                 >
                   <div className="shrink-0 w-12 h-12 md:w-14 md:h-14 bg-primary/5 text-primary flex items-center justify-center">
                     {renderStepIcon(standard.icon, "h-6 w-6 md:h-7 md:w-7")}
