@@ -617,7 +617,7 @@ export default function CreateServicePage() {
                   </label>
                   <input
                     type="text"
-                    // value={pillar.title}
+                    value={pillar.title}
                     onChange={(e) => handleHighlightChange(index, "title", e.target.value)}
                     placeholder={`Card #${index + 1} Title`}
                     required
@@ -639,7 +639,7 @@ export default function CreateServicePage() {
                     </span>
                   </div>
                   <textarea
-                    // value={pillar.description}
+                    value={pillar.description}
                     maxLength={110}
                     onChange={(e) => handleHighlightChange(index, "description", e.target.value)}
                     placeholder="Short card description (max 110 characters)..."
@@ -761,7 +761,7 @@ export default function CreateServicePage() {
                       Heading (1-2 Words) <span className="text-primary">*</span>
                     </label>
                     <span className="text-[10px] text-gray-400 font-mono">
-                      {step.title?.length || 0}/25
+                      {step.title?.length || 0}/30
                     </span>
                   </div>
                   <input
